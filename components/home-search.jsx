@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Search, Upload, Camera } from "lucide-react";
+import { processImageSearch } from "@/actions/home";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
-import { useDropzone } from "react-dropzone";
-import { useRouter } from "next/navigation";
-import { processImageSearch } from "@/actions/home";
 import useFetch from "@/hooks/use-fetch";
+import { Camera, Search, Upload } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useDropzone } from "react-dropzone";
+import { toast } from "sonner";
 
 export function HomeSearch() {
   const router = useRouter();
@@ -115,26 +115,23 @@ export function HomeSearch() {
         <div className="relative flex items-center">
           <Search className="absolute left-3 w-5 h-5" />
           <Input
-            type="text"
-            placeholder="Enter make, model, or use our AI Image Search..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 pr-12 py-6 w-full rounded-full border-gray-300 bg-white/95 backdrop-blur-sm"
-          />
-
+  type="text"
+  placeholder="Enter make, model, or use our AI Image Search..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+  className="pl-10 pr-12 py-6 w-full rounded-full border-gray-300 bg-white text-black placeholder:text-xs md:placeholder:text-base shadow-sm"
+/>
           {/* Image Search Button */}
           <div className="absolute right-[100px]">
             <Camera
-              size={35}
-              onClick={() => setIsImageSearchActive(!isImageSearchActive)}
-              className="cursor-pointer rounded-xl p-1.5"
-              style={{
-                background: isImageSearchActive ? "black" : "",
-                color: isImageSearchActive ? "white" : "",
-              }}
-            />
-          </div>
+  size={35}
+  onClick={() => setIsImageSearchActive(!isImageSearchActive)}
+  className={`cursor-pointer rounded-xl p-1.5 transition-colors duration-200 ${
+    isImageSearchActive ? "bg-white text-black" : "bg-gray-200 text-gray-700"
+  } hover:bg-white hover:text-black`}
+/>
 
+          </div>
           <Button type="submit" className="absolute right-2 rounded-full">
             Search
           </Button>
