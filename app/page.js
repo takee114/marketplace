@@ -1,38 +1,45 @@
-import { ChevronRight, Car, Calendar, Shield } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { getFeaturedCars } from "@/actions/home";
+import { CarCard } from "@/components/car-card";
+import { HomeSearch } from "@/components/home-search";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { SignedOut } from "@clerk/nextjs";
-import { getFeaturedCars } from "@/actions/home";
-import { CarCard } from "@/components/car-card";
-import { HomeSearch } from "@/components/home-search";
-import Link from "next/link";
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
 import { bodyTypes, carMakes, faqItems } from "@/lib/data";
-
+import { SignedOut } from "@clerk/nextjs";
+import { Calendar, Car, ChevronRight, Shield } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import Footer from "@/components/footer";
 export default async function Home() {
   const featuredCars = await getFeaturedCars();
 
   return (
     <div className="flex flex-col pt-20">
-      {/* Hero Section with Gradient Title */}
-      <section className="relative py-16 md:py-28 dotted-background">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-8">
-            <h1 className="text-5xl md:text-8xl mb-4 gradient-title">
-              Find your Dream Car with Vehiql AI
+      {/* Hero Section */}
+      <section className="relative h-[600px] bg-[#1a1a1a]">
+        <img
+          src="/Lamborghini_Huracan.webp"
+          alt="Luxury sports car on a scenic road at sunset"
+          className="w-full h-full object-cover opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#000000cc] to-transparent">
+          <div className="container mx-auto px-4 h-full flex flex-col justify-center items-center text-center text-white">
+            <h1 className="text-4xl md:text-6xl font-bold font-roboto mb-6">
+              Welcome to Gode and Million Car Market
             </h1>
-            <p className="text-xl text-gray-500 mb-8 max-w-2xl mx-auto">
-              Advanced AI Car Search and test drive from thousands of vehicles.
+            <p className="text-lg md:text-xl mb-8 max-w-2xl">
+              Explore premium vehicles, place your order, or request import
+              services tailored just for you.
             </p>
-          </div>
 
-          {/* Search Component (Client) */}
-          <HomeSearch />
+            <div className="w-full max-w-2xl px-2">
+              <HomeSearch />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -40,10 +47,10 @@ export default async function Home() {
       <section className="py-12">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold">Featured Cars</h2>
+            <h2 className="text-2xl font-bold">Featured Vehicles</h2>
             <Button variant="ghost" className="flex items-center" asChild>
               <Link href="/cars">
-                View All <ChevronRight className="ml-1 h-4 w-4" />
+                Explore More <ChevronRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -59,7 +66,7 @@ export default async function Home() {
       <section className="py-12 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold">Browse by Make</h2>
+            <h2 className="text-2xl font-bold">Search by Manufacturer</h2>
             <Button variant="ghost" className="flex items-center" asChild>
               <Link href="/cars">
                 View All <ChevronRight className="ml-1 h-4 w-4" />
@@ -94,36 +101,39 @@ export default async function Home() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-2xl font-bold text-center mb-12">
-            Why Choose Our Platform
+            Why Buy from Gode and Million
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="bg-blue-100 text-blue-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <Car className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Wide Selection</h3>
+              <h3 className="text-xl font-bold mb-2">Trusted Import Experts</h3>
               <p className="text-gray-600">
-                Thousands of verified vehicles from trusted dealerships and
-                private sellers.
+                We help you source vehicles directly from global markets with
+                guaranteed quality.
               </p>
             </div>
             <div className="text-center">
               <div className="bg-blue-100 text-blue-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <Calendar className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Easy Test Drive</h3>
+              <h3 className="text-xl font-bold mb-2">
+                Order & Schedule Easily
+              </h3>
               <p className="text-gray-600">
-                Book a test drive online in minutes, with flexible scheduling
-                options.
+                Place your custom car order and choose a delivery timeline that
+                fits your needs.
               </p>
             </div>
             <div className="text-center">
               <div className="bg-blue-100 text-blue-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <Shield className="h-8 w-8" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Secure Process</h3>
+              <h3 className="text-xl font-bold mb-2">Reliable and Secure</h3>
               <p className="text-gray-600">
-                Verified listings and secure booking process for peace of mind.
+                Transparent pricing, verified listings, and support from order
+                to delivery.
               </p>
             </div>
           </div>
@@ -134,7 +144,7 @@ export default async function Home() {
       <section className="py-12 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold">Browse by Body Type</h2>
+            <h2 className="text-2xl font-bold">Search by Body Style</h2>
             <Button variant="ghost" className="flex items-center" asChild>
               <Link href="/cars">
                 View All <ChevronRight className="ml-1 h-4 w-4" />
@@ -169,7 +179,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* FAQ Section with Accordion */}
+      {/* FAQ Section */}
       <section className="py-12 bg-gray-50">
         <div className="container mx-auto px-4">
           <h2 className="text-2xl font-bold text-center mb-8">
@@ -186,28 +196,29 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 dotted-background text-white">
+      {/* Call to Action */}
+      {/* <section className="py-16 dotted-background text-white">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
-            Ready to Find Your Dream Car?
+            Start Your Car Buying Journey with Gode and Million
           </h2>
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-            Join thousands of satisfied customers who found their perfect
-            vehicle through our platform.
+            Browse, order, or import your next vehicle with ease. We're here to
+            deliver the perfect car for you.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button size="lg" variant="secondary" asChild>
-              <Link href="/cars">View All Cars</Link>
+              <Link href="/cars">Browse All Vehicles</Link>
             </Button>
             <SignedOut>
               <Button size="lg" asChild>
-                <Link href="/sign-up">Sign Up Now</Link>
+                <Link href="/sign-up">Get Started</Link>
               </Button>
             </SignedOut>
           </div>
         </div>
-      </section>
+      </section> */}
+    <Footer />
     </div>
   );
 }
