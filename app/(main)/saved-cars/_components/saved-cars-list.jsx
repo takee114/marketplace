@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { CarCard } from "@/components/car-card";
+import { CarCard } from "@/components/CarCard";
 import { Heart } from "lucide-react";
 
 export function SavedCarsList({ initialData }) {
