@@ -1,13 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { format, parseISO } from "date-fns";
-import { Calendar, Car, Clock, User, Loader2, ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +11,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { format, parseISO } from "date-fns";
+import { ArrowRight, Calendar, Car, Clock, Loader2, User } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 
 // Helper function to format time
 const formatTime = (timeString) => {
@@ -30,15 +30,15 @@ const formatTime = (timeString) => {
 const getStatusBadge = (status) => {
   switch (status) {
     case "PENDING":
-      return <Badge className="bg-amber-100 text-amber-800">Pending</Badge>;
+      return <Badge className="bg-brand-gold/20 text-brand-navy">Pending</Badge>;
     case "CONFIRMED":
-      return <Badge className="bg-green-100 text-green-800">Confirmed</Badge>;
+      return <Badge className="bg-brand-green/20 text-brand-green">Confirmed</Badge>;
     case "COMPLETED":
-      return <Badge className="bg-blue-100 text-blue-800">Completed</Badge>;
+      return <Badge className="bg-brand-navy/10 text-brand-navy">Completed</Badge>;
     case "CANCELLED":
-      return <Badge className="bg-gray-100 text-gray-800">Cancelled</Badge>;
+      return <Badge className="bg-brand-navy/5 text-brand-navy/70">Cancelled</Badge>;
     case "NO_SHOW":
-      return <Badge className="bg-red-100 text-red-800">No Show</Badge>;
+      return <Badge className="bg-brand-gold/20 text-brand-navy">No Show</Badge>;
     default:
       return <Badge variant="outline">{status}</Badge>;
   }
@@ -83,8 +83,8 @@ export function TestDriveCard({
                 />
               </div>
             ) : (
-              <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                <Car className="h-12 w-12 text-gray-400" />
+              <div className="w-full h-full bg-brand-navy/10 flex items-center justify-center">
+                <Car className="h-12 w-12 text-brand-navy/40" />
               </div>
             )}
             <div className="absolute top-2 right-2 sm:hidden">
@@ -104,18 +104,18 @@ export function TestDriveCard({
             {renderStatusSelector()}
 
             <div className="space-y-2 my-2">
-              <div className="flex items-center text-gray-600">
+              <div className="flex items-center text-brand-navy/70">
                 <Calendar className="h-4 w-4 mr-2" />
                 {format(new Date(booking.bookingDate), "EEEE, MMMM d, yyyy")}
               </div>
-              <div className="flex items-center text-gray-600">
+              <div className="flex items-center text-brand-navy/70">
                 <Clock className="h-4 w-4 mr-2" />
                 {formatTime(booking.startTime)} - {formatTime(booking.endTime)}
               </div>
 
               {/* Show customer info in admin view */}
               {isAdmin && booking.user && (
-                <div className="flex items-center text-gray-600">
+                <div className="flex items-center text-brand-navy/70">
                   <User className="h-4 w-4 mr-2" />
                   {booking.user.name || booking.user.email}
                 </div>
@@ -125,12 +125,12 @@ export function TestDriveCard({
 
           {/* Action Buttons - Right */}
           {showActions && (
-            <div className="p-4 border-t sm:border-t-0 sm:border-l sm:w-1/4 sm:flex sm:flex-col sm:justify-center sm:items-center sm:space-y-2">
+            <div className="p-4 border-t border-brand-navy/10 sm:border-t-0 sm:border-l sm:w-1/4 sm:flex sm:flex-col sm:justify-center sm:items-center sm:space-y-2">
               {/* Show notes if any */}
               {booking.notes && (
-                <div className="bg-gray-50 p-2 rounded text-sm w-full">
+                <div className="bg-brand-navy/5 p-2 rounded text-sm w-full">
                   <p className="font-medium">Notes:</p>
-                  <p className="text-gray-600">{booking.notes}</p>
+                  <p className="text-brand-navy/70">{booking.notes}</p>
                 </div>
               )}
 

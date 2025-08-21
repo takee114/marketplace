@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "lucide-react";
-import { TestDriveCard } from "@/components/test-drive-card";
-import useFetch from "@/hooks/use-fetch";
 import { cancelTestDrive } from "@/actions/test-drive";
+import { TestDriveCard } from "@/components/TestDriveCard";
+import { Button } from "@/components/ui/button";
+import useFetch from "@/hooks/use-fetch";
+import { Calendar } from "lucide-react";
+import Link from "next/link";
 
 export function ReservationsList({ initialData }) {
   const {

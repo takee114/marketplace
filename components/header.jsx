@@ -1,17 +1,16 @@
-import React from "react";
-import { Button } from "./ui/button";
-import { Heart, CarFront, Layout, ArrowLeft } from "lucide-react";
-import Link from "next/link";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import { checkUser } from "@/lib/checkUser";
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { ArrowLeft, CarFront, Heart, Layout } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { Button } from "./ui/button";
 
 const Header = async ({ isAdminPage = false }) => {
   const user = await checkUser();
   const isAdmin = user?.role === "ADMIN";
 
   return (
-    <header className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b">
+    <header className="fixed top-0 w-full bg-brand-white/80 backdrop-blur-md z-50 border-b border-brand-navy/10">
       <nav className="mx-auto px-4 py-4 flex items-center justify-between">
         <Link href={isAdminPage ? "/admin" : "/"} className="flex">
           <Image
@@ -42,7 +41,7 @@ const Header = async ({ isAdminPage = false }) => {
               {!isAdmin && (
                 <Link
                   href="/reservations"
-                  className="text-gray-600 hover:text-blue-600 flex items-center gap-2"
+                  className="text-brand-navy/70 hover:text-brand-navy flex items-center gap-2"
                 >
                   <Button variant="outline">
                     <CarFront size={18} />

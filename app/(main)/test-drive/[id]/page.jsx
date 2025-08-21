@@ -11,7 +11,7 @@ export async function generateMetadata() {
 
 export default async function TestDrivePage({ params }) {
   // Fetch car details
-  const { id } = params;
+  const { id } = await params;
   const result = await getCarById(id);
 
   // If car not found, show 404
@@ -21,7 +21,7 @@ export default async function TestDrivePage({ params }) {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-6xl mb-6 gradient-title">Book a Test Drive</h1>
+      <h1 className="text-6xl mb-6 text-brand-navy">Book a Test Drive</h1>
       <TestDriveForm
         car={result.data}
         testDriveInfo={result.data.testDriveInfo}

@@ -1,10 +1,13 @@
-import Header from "@/components/header";
+import Header from "@/components/Header";
 import { ClerkProvider } from "@clerk/nextjs";
-import { Inter } from "next/font/google";
+
+// import { Spectral } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+// const spectral = Spectral({ subsets: ["latin"], variable: "--font-spectral" });
+
+
 
 export const metadata = {
   title: "DMS",
@@ -14,11 +17,23 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" >
         <head>
           <link rel="icon" href="/logo-white.png" sizes="any" />
+          <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha512-..."
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
         </head>
-        <body className={`${inter.className}`}>
+        <body>
           <Header />
           <main className="min-h-screen">{children}</main>
 

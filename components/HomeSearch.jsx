@@ -119,7 +119,7 @@ export function HomeSearch() {
   placeholder="Enter make, model, or use our AI Image Search..."
   value={searchTerm}
   onChange={(e) => setSearchTerm(e.target.value)}
-  className="pl-10 pr-12 py-6 w-full rounded-full border-gray-300 bg-white text-black placeholder:text-xs md:placeholder:text-base shadow-sm"
+  className="pl-10 pr-12 py-6 w-full rounded-full border-brand-navy/60 bg-brand-white text-brand-navy placeholder:text-xs md:placeholder:text-base shadow-sm"
 />
           {/* Image Search Button */}
           <div className="absolute right-[100px]">
@@ -127,8 +127,8 @@ export function HomeSearch() {
   size={35}
   onClick={() => setIsImageSearchActive(!isImageSearchActive)}
   className={`cursor-pointer rounded-xl p-1.5 transition-colors duration-200 ${
-    isImageSearchActive ? "bg-white text-black" : "bg-gray-200 text-gray-700"
-  } hover:bg-white hover:text-black`}
+    isImageSearchActive ? "bg-brand-white text-brand-navy" : "bg-brand-navy/10 text-brand-navy/70"
+  } hover:bg-brand-white hover:text-brand-navy`}
 />
 
           </div>
@@ -141,7 +141,7 @@ export function HomeSearch() {
       {isImageSearchActive && (
         <div className="mt-4">
           <form onSubmit={handleImageSearch} className="space-y-4">
-            <div className="border-2 border-dashed border-gray-300 rounded-3xl p-6 text-center">
+            <div className="border-2 border-dashed border-brand-navy/20 rounded-3xl p-6 text-center">
               {imagePreview ? (
                 <div className="flex flex-col items-center">
                   <img
@@ -164,16 +164,16 @@ export function HomeSearch() {
                 <div {...getRootProps()} className="cursor-pointer">
                   <input {...getInputProps()} />
                   <div className="flex flex-col items-center">
-                    <Upload className="h-12 w-12 text-gray-400 mb-2" />
-                    <p className="text-gray-500 mb-2">
+                    <Upload className="h-12 w-12 text-brand-navy/40 mb-2" />
+                    <p className="text-brand-navy/70 mb-2">
                       {isDragActive && !isDragReject
                         ? "Leave the file here to upload"
                         : "Drag & drop a car image or click to select"}
                     </p>
                     {isDragReject && (
-                      <p className="text-red-500 mb-2">Invalid image type</p>
+                      <p className="text-brand-gold mb-2">Invalid image type</p>
                     )}
-                    <p className="text-gray-400 text-sm">
+                    <p className="text-brand-navy/50 text-sm">
                       Supports: JPG, PNG (max 5MB)
                     </p>
                   </div>

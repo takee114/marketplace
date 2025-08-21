@@ -2,23 +2,23 @@
 
 import {
   Facebook,
-  Twitter,
   Instagram,
   Linkedin,
+  Mail,
   MapPin,
   Phone,
-  Mail,
+  Twitter,
 } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#2c3e50] text-white mt-auto">
+    <footer className="bg-brand-navy text-brand-white mt-auto">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* About Us */}
           <div>
             <h3 className="text-xl font-semibold mb-4">About Us</h3>
-            <p className="text-gray-300 text-sm">
+            <p className="text-brand-white/70 text-sm">
               GD Car Marketplace is your trusted destination for finding the
               perfect vehicle.
             </p>
@@ -37,7 +37,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-gray-300 hover:text-white transition-colors"
+                    className="text-brand-white/70 hover:text-brand-white transition-colors"
                   >
                     {link.label}
                   </a>
@@ -49,7 +49,7 @@ export default function Footer() {
           {/* Contact Info */}
           <div>
             <h3 className="text-xl font-semibold mb-4">Contact Info</h3>
-            <ul className="space-y-2 text-gray-300 text-sm">
+            <ul className="space-y-2 text-brand-white/70 text-sm">
               <li className="flex items-start gap-2">
                 <MapPin size={18} />
                 123 Car Street, Auto City, AC 12345
@@ -68,13 +68,13 @@ export default function Footer() {
           {/* Social Media */}
           <div>
             <h3 className="text-xl font-semibold mb-4">Follow Us</h3>
-            <div className="flex space-x-4 text-gray-300">
+            <div className="flex space-x-4 text-brand-white/70">
               {[Facebook, Twitter, Instagram, Linkedin].map((Icon, idx) => (
                 <a
                   href="#"
                   key={idx}
                   aria-label={`Visit our ${Icon.name} page`}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-brand-white transition-colors"
                 >
                   <Icon size={24} />
                 </a>
@@ -84,7 +84,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-600 mt-12 pt-6 text-center text-gray-400 text-sm">
+        <div className="border-t border-brand-white/20 mt-12 pt-6 text-center text-brand-white/60 text-sm">
           <p>&copy; {new Date().getFullYear()} GD Car Marketplace. All rights reserved.</p>
         </div>
       </div>

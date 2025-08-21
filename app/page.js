@@ -1,101 +1,23 @@
-import { getFeaturedCars } from "@/actions/home";
-import { CarCard } from "@/components/car-card";
-import { HomeSearch } from "@/components/home-search";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { bodyTypes, carMakes, faqItems } from "@/lib/data";
-import { SignedOut } from "@clerk/nextjs";
-import { Calendar, Car, ChevronRight, Shield } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import Footer from "@/components/footer";
+
+import BrowseByBodyType from "@/components/BrowseByBodyType";
+import BrowseByMake from "@/components/BrowseByMake";
+import FAQ from "@/components/Faq";
+import FeaturedCars from "@/components/FeaturedCars";
+import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import { Calendar, Car, Shield } from "lucide-react";
 export default async function Home() {
-  const featuredCars = await getFeaturedCars();
+  
 
   return (
     <div className="flex flex-col pt-20">
       {/* Hero Section */}
-      <section className="relative h-[600px] bg-[#1a1a1a]">
-        <img
-          src="/Lamborghini_Huracan.webp"
-          alt="Luxury sports car on a scenic road at sunset"
-          className="w-full h-full object-cover opacity-70"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#000000cc] to-transparent">
-          <div className="container mx-auto px-4 h-full flex flex-col justify-center items-center text-center text-white">
-            <h1 className="text-4xl md:text-6xl font-bold font-roboto mb-6">
-              Welcome to Gode and Million Car Market
-            </h1>
-            <p className="text-lg md:text-xl mb-8 max-w-2xl">
-              Explore premium vehicles, place your order, or request import
-              services tailored just for you.
-            </p>
-
-            <div className="w-full max-w-2xl px-2">
-              <HomeSearch />
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <Hero />
       {/* Featured Cars */}
-      <section className="py-12">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold">Featured Vehicles</h2>
-            <Button variant="ghost" className="flex items-center" asChild>
-              <Link href="/cars">
-                Explore More <ChevronRight className="ml-1 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredCars.map((car) => (
-              <CarCard key={car.id} car={car} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <FeaturedCars />
 
       {/* Browse by Make */}
-      <section className="py-12 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold">Search by Manufacturer</h2>
-            <Button variant="ghost" className="flex items-center" asChild>
-              <Link href="/cars">
-                View All <ChevronRight className="ml-1 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {carMakes.map((make) => (
-              <Link
-                key={make.name}
-                href={`/cars?make=${make.name}`}
-                className="bg-white rounded-lg shadow p-4 text-center hover:shadow-md transition cursor-pointer"
-              >
-                <div className="h-16 w-auto mx-auto mb-2 relative">
-                  <Image
-                    src={
-                      make.imageUrl || `/make/${make.name.toLowerCase()}.webp`
-                    }
-                    alt={make.name}
-                    fill
-                    style={{ objectFit: "contain" }}
-                  />
-                </div>
-                <h3 className="font-medium">{make.name}</h3>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BrowseByMake />
 
       {/* Why Choose Us */}
       <section className="py-16">
@@ -105,33 +27,33 @@ export default async function Home() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="bg-blue-100 text-blue-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+              <div className="bg-brand-gold/20 text-brand-navy rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <Car className="h-8 w-8" />
               </div>
               <h3 className="text-xl font-bold mb-2">Trusted Import Experts</h3>
-              <p className="text-gray-600">
+              <p className="text-brand-navy/70">
                 We help you source vehicles directly from global markets with
                 guaranteed quality.
               </p>
             </div>
             <div className="text-center">
-              <div className="bg-blue-100 text-blue-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+              <div className="bg-brand-gold/20 text-brand-navy rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <Calendar className="h-8 w-8" />
               </div>
               <h3 className="text-xl font-bold mb-2">
                 Order & Schedule Easily
               </h3>
-              <p className="text-gray-600">
+              <p className="text-brand-navy/70">
                 Place your custom car order and choose a delivery timeline that
                 fits your needs.
               </p>
             </div>
             <div className="text-center">
-              <div className="bg-blue-100 text-blue-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+              <div className="bg-brand-gold/20 text-brand-navy rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <Shield className="h-8 w-8" />
               </div>
               <h3 className="text-xl font-bold mb-2">Reliable and Secure</h3>
-              <p className="text-gray-600">
+              <p className="text-brand-navy/70">
                 Transparent pricing, verified listings, and support from order
                 to delivery.
               </p>
@@ -141,60 +63,10 @@ export default async function Home() {
       </section>
 
       {/* Browse by Body Type */}
-      <section className="py-12 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl font-bold">Search by Body Style</h2>
-            <Button variant="ghost" className="flex items-center" asChild>
-              <Link href="/cars">
-                View All <ChevronRight className="ml-1 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {bodyTypes.map((type) => (
-              <Link
-                key={type.name}
-                href={`/cars?bodyType=${type.name}`}
-                className="relative group cursor-pointer"
-              >
-                <div className="overflow-hidden rounded-lg flex justify-end h-28 mb-4 relative">
-                  <Image
-                    src={
-                      type.imageUrl || `/body/${type.name.toLowerCase()}.webp`
-                    }
-                    alt={type.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition duration-300"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-lg flex items-end">
-                  <h3 className="text-white text-xl font-bold pl-4 pb-2 ">
-                    {type.name}
-                  </h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BrowseByBodyType />
 
       {/* FAQ Section */}
-      <section className="py-12 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h2 className="text-2xl font-bold text-center mb-8">
-            Frequently Asked Questions
-          </h2>
-          <Accordion type="single" collapsible className="w-full">
-            {faqItems.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`}>
-                <AccordionTrigger>{faq.question}</AccordionTrigger>
-                <AccordionContent>{faq.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
+      <FAQ />
 
       {/* Call to Action */}
       {/* <section className="py-16 dotted-background text-white">

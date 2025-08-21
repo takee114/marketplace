@@ -1,17 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { Heart, Car as CarIcon, Loader2 } from "lucide-react";
+import { toggleSavedCar } from "@/actions/car-listing";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
-import { toggleSavedCar } from "@/actions/car-listing";
-import { useAuth } from "@clerk/nextjs";
-import { useRouter } from "next/navigation";
 import useFetch from "@/hooks/use-fetch";
+import { useAuth } from "@clerk/nextjs";
+import { Car as CarIcon, Heart, Loader2 } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export const CarCard = ({ car }) => {
   const { isSignedIn } = useAuth();
@@ -71,18 +70,18 @@ export const CarCard = ({ car }) => {
             />
           </div>
         ) : (
-          <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-            <CarIcon className="h-12 w-12 text-gray-400" />
+          <div className="w-full h-full bg-brand-navy/10 flex items-center justify-center">
+            <CarIcon className="h-12 w-12 text-brand-navy/40" />
           </div>
         )}
 
         <Button
           variant="ghost"
           size="icon"
-          className={`absolute top-2 right-2 bg-white/90 rounded-full p-1.5 ${
+          className={`absolute top-2 right-2 bg-brand-white/90 rounded-full p-1.5 ${
             isSaved
-              ? "text-red-500 hover:text-red-600"
-              : "text-gray-600 hover:text-gray-900"
+              ? "text-brand-gold hover:text-brand-gold"
+              : "text-brand-navy/70 hover:text-brand-navy"
           }`}
           onClick={handleToggleSave}
           disabled={isToggling}
@@ -100,12 +99,12 @@ export const CarCard = ({ car }) => {
           <h3 className="text-lg font-bold line-clamp-1">
             {car.make} {car.model}
           </h3>
-          <span className="text-xl font-bold text-blue-600">
+          <span className="text-xl font-bold text-brand-gold">
             ${car.price.toLocaleString()}
           </span>
         </div>
 
-        <div className="text-gray-600 mb-2 flex items-center">
+        <div className="text-brand-navy/70 mb-2 flex items-center">
           <span>{car.year}</span>
           <span className="mx-2">•</span>
           <span>{car.transmission}</span>
@@ -114,13 +113,13 @@ export const CarCard = ({ car }) => {
         </div>
 
         <div className="flex flex-wrap gap-1 mb-4">
-          <Badge variant="outline" className="bg-gray-50">
+          <Badge variant="outline" className="bg-brand-navy/5">
             {car.bodyType}
           </Badge>
-          <Badge variant="outline" className="bg-gray-50">
+          <Badge variant="outline" className="bg-brand-navy/5">
             {car.mileage.toLocaleString()} miles
           </Badge>
-          <Badge variant="outline" className="bg-gray-50">
+          <Badge variant="outline" className="bg-brand-navy/5">
             {car.color}
           </Badge>
         </div>

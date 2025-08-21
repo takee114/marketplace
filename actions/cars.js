@@ -6,9 +6,8 @@ import { createClient } from "@/lib/supabase";
 import { auth } from "@clerk/nextjs/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies } from "next/Headers";
 import { v4 as uuidv4 } from "uuid";
-import { supabaseAdmin } from "@/lib/supabase";
 
 // Function to convert File to base64
 async function fileToBase64(file) {
