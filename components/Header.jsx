@@ -12,14 +12,15 @@ const Header = async ({ isAdminPage = false }) => {
   return (
     <header className="fixed top-0 w-full bg-brand-white/80 backdrop-blur-md z-50 border-b border-brand-navy/10">
       <nav className="mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href={isAdminPage ? "/admin" : "/"} className="flex">
+        <Link href={isAdminPage ? "/admin" : "/"} className="flex items-center">
           <Image
-            src={"/logo.png"}
-            alt="Vehiql Logo"
-            width={200}
-            height={60}
-            className="h-12 w-auto object-contain"
+            src={"/logo.webp"}
+            alt="Logo"
+            width={240}
+            height={72}
+            className="h-16 w-auto object-contain  hover:scale-115 transition-transform duration-300 rounded-lg"
           />
+          <span className="ml-3 hidden md:inline text-brand-navy text-xl font-bold">Gode and Million Car Market</span>
           {isAdminPage && (
             <span className="text-xs font-extralight">admin</span>
           )}
