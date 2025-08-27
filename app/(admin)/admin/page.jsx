@@ -2,8 +2,8 @@ import { getDashboardData } from "@/actions/admin";
 import { Dashboard } from "./_components/dashboard";
 
 export const metadata = {
-  title: "Dashboard | Vehiql Admin",
-  description: "Admin dashboard for Vehiql car marketplace",
+  title: "Dashboard | Gode and Million Admin",
+  description: "Admin dashboard for Gode and Millionnd Million car marketplace",
 };
 
 export default async function AdminDashboardPage() {

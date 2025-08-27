@@ -19,7 +19,7 @@ export default function Footer() {
           <div>
             <h3 className="text-xl font-semibold mb-4">About Us</h3>
             <p className="text-brand-white/70 text-sm">
-              GD Car Marketplace is your trusted destination for finding the
+              Gode and Million Car Marketplace is your trusted destination for finding the
               perfect vehicle.
             </p>
           </div>
@@ -52,11 +52,11 @@ export default function Footer() {
             <ul className="space-y-2 text-brand-white/70 text-sm">
               <li className="flex items-start gap-2">
                 <MapPin size={18} />
-                123 Car Street, Auto City, AC 12345
+           Bole Rwanda
               </li>
               <li className="flex items-start gap-2">
                 <Phone size={18} />
-                (555) 123-4567
+                (+2519) 123-4567
               </li>
               <li className="flex items-start gap-2">
                 <Mail size={18} />
@@ -85,7 +85,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-brand-white/20 mt-12 pt-6 text-center text-brand-white/60 text-sm">
-          <p>&copy; {new Date().getFullYear()} GD Car Marketplace. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Gode and Million Car Marketplace. All rights reserved.</p>
         </div>
       </div>
     </footer>

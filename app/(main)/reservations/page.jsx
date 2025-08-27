@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { ReservationsList } from "./_components/reservations-list";
 
 export const metadata = {
-  title: "My Reservations | Vehiql",
+  title: "My Reservations | Gode and Million",
   description: "Manage your test drive reservations",
 };
 

@@ -3,6 +3,7 @@ import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import { ArrowLeft, CarFront, Heart, Layout } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import BackButton from "./BackButton";
 import { Button } from "./ui/button";
 
 const Header = async ({ isAdminPage = false }) => {
@@ -28,6 +29,8 @@ const Header = async ({ isAdminPage = false }) => {
 
         {/* Action Buttons */}
         <div className="flex items-center space-x-4">
+          {/* Back button for non-home pages */}
+          <BackButton />
           {isAdminPage ? (
             <>
               <Link href="/">

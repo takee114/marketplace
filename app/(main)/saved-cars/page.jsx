@@ -1,10 +1,10 @@
 import { getSavedCars } from "@/actions/car-listing";
-import { SavedCarsList } from "./_components/saved-cars-list";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import { SavedCarsList } from "./_components/saved-cars-list";
 
 export const metadata = {
-  title: "Saved Cars | Vehiql",
+  title: "Saved Cars | Gode and Million",
   description: "View your saved cars and favorites",
 };
 
