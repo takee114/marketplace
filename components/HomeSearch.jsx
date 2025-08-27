@@ -99,16 +99,16 @@ export function HomeSearch() {
       <input {...getInputProps()} style={{ display: "none" }} />
       <form onSubmit={handleTextSearch}>
         <div className="relative flex items-center">
-          <Search className="absolute left-3 w-5 h-5" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5" />
           <Input
   type="text"
   placeholder="Enter make, model, or use our AI Image Search..."
   value={searchTerm}
   onChange={(e) => setSearchTerm(e.target.value)}
-  className="pl-10 pr-12 py-6 w-full rounded-full border-brand-navy/60 bg-brand-white text-brand-navy placeholder:text-xs md:placeholder:text-base shadow-sm"
+  className="pl-10 pr-32 md:pr-40 py-6 w-full rounded-full border-brand-navy/60 bg-brand-white text-brand-navy placeholder:text-xs md:placeholder:text-base shadow-sm"
 />
           {/* Image Search Button */}
-          <div className="absolute right-[100px]">
+          <div className="absolute right-24 md:right-32 top-1/2 -translate-y-1/2">
             <Camera
   size={35}
   onClick={() => {
@@ -121,7 +121,7 @@ export function HomeSearch() {
 />
 
           </div>
-          <Button type="submit" className="absolute right-2 rounded-full">
+          <Button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full">
             Search
           </Button>
         </div>
