@@ -22,15 +22,13 @@ const Header = async ({ isAdminPage = false }) => {
             className="h-16 w-auto object-contain  hover:scale-115 transition-transform duration-300 rounded-lg"
           />
           <span className="ml-3 hidden md:inline text-brand-navy text-xl font-bold">Gode and Million Car Market</span>
-          {isAdminPage && (
-            <span className="text-xs font-extralight">admin</span>
-          )}
+         
         </Link>
 
         {/* Action Buttons */}
         <div className="flex items-center space-x-4">
           {/* Back button for non-home pages */}
-          <BackButton />
+         {!isAdminPage ? (<BackButton />):(<></>)} 
           {isAdminPage ? (
             <>
               <Link href="/">
