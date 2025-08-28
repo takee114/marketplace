@@ -31,8 +31,10 @@ export default function Footer() {
               {[
                 { label: "Home", href: "/" },
                 { label: "Featured Cars", href: "/featured" },
-                { label: "Find Dealers", href: "/dealers" },
-                { label: "Contact Us", href: "/contact" },
+                { label: "All Cars", href: "/cars" },
+                { label: "Saved Cars", href: "/saved-cars" },
+                { label: "My Reservation", href: "/reservations" },
+
               ].map((link) => (
                 <li key={link.href}>
                   <a
