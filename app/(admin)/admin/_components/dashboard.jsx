@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,13 +11,10 @@ import {
   CheckCircle,
   Clock,
   XCircle,
-  Star,
   DollarSign,
 } from "lucide-react";
 
 export function Dashboard({ initialData }) {
-  const [activeTab, setActiveTab] = useState("overview");
-
   // Show error if data fetch failed
   if (!initialData || !initialData.success) {
     return (
@@ -36,12 +32,9 @@ export function Dashboard({ initialData }) {
 
   return (
     <div className="space-y-6">
-      <Tabs
-        defaultValue="overview"
-        value={activeTab}
-        onValueChange={setActiveTab}
-      >
-        <TabsList>
+      {/* Let Tabs manage its own state */}
+      <Tabs defaultValue="overview" className="w-full">
+        <TabsList className="grid grid-cols-2 w-full">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="test-drives">Test Drives</TabsTrigger>
         </TabsList>
@@ -194,7 +187,6 @@ export function Dashboard({ initialData }) {
             </CardContent>
           </Card>
         </TabsContent>
-
         {/* Test Drives Tab */}
         <TabsContent value="test-drives" className="space-y-6">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
