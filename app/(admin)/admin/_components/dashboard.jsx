@@ -1,5 +1,5 @@
 "use client";
-
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 export function Dashboard({ initialData }) {
+
   // Show error if data fetch failed
   if (!initialData || !initialData.success) {
     return (
@@ -27,13 +28,20 @@ export function Dashboard({ initialData }) {
       </Alert>
     );
   }
-
+  const [activeTab, setActiveTab] = useState("overview");
   const { cars, testDrives } = initialData.data;
 
   return (
     <div className="space-y-6">
       {/* Let Tabs manage its own state */}
-      <Tabs defaultValue="overview" className="w-full">
+    <Tabs
+        value={activeTab}
+        onValueChange={(val) => {
+          console.log("Tab changed to:", val); // debug
+          setActiveTab(val);
+        }}
+        className="w-full"
+      >
         <TabsList className="grid grid-cols-2 w-full">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="test-drives">Test Drives</TabsTrigger>
