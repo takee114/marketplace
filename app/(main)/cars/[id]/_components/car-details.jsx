@@ -186,7 +186,7 @@ export function CarDetails({ car, testDriveInfo }) {
           </h1>
 
           <div className="text-2xl font-bold text-blue-600">
-            {formatCurrency(car.price)}
+            {car.price} ETB
           </div>
 
           {/* Quick Stats */}

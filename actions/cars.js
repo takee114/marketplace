@@ -60,7 +60,7 @@ export async function processCarImageWithAI(file) {
         "year": 0000,
         "color": "",
         "price": "",
-        "mileage": "",
+        "mileage": "0",
         "bodyType": "",
         "fuelType": "",
         "transmission": "",

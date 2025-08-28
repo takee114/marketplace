@@ -100,7 +100,7 @@ export const CarCard = ({ car }) => {
             {car.make} {car.model}
           </h3>
           <span className="text-xl font-bold text-brand-gold">
-            ${car.price.toLocaleString()}
+            {car.price.toLocaleString()} ETB
           </span>
         </div>
 
