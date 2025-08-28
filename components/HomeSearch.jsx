@@ -72,6 +72,7 @@ export function HomeSearch() {
       maxFiles: 1,
       noClick: true,
       useFsAccessApi: false,
+      noKeyboard: true,
     });
 
   // Handle text search submissions
@@ -117,7 +118,8 @@ export function HomeSearch() {
   onClick={() => {
     if (isSubmitting) return;
     setIsImageSearchActive(true);
-    open();
+    // Ensure input is mounted and ready before invoking open on some mobile browsers
+    requestAnimationFrame(() => open());
   }}
   className={`cursor-pointer rounded-xl p-1.5 transition-colors duration-200 ${
     isImageSearchActive ? "bg-brand-white text-brand-navy" : "bg-brand-navy/10 text-brand-navy/70"
@@ -135,7 +137,6 @@ export function HomeSearch() {
         <div className="mt-4">
           <div className="border-2 border-dashed border-brand-navy/20 rounded-3xl p-6 text-center">
             <div {...getRootProps()} className="cursor-pointer">
-              <input {...getInputProps({ capture: "environment" })} />
               <p className="text-brand-navy/70 mb-2">
                 {isProcessing ? "Analyzing image..." : "Select an image to start analysis"}
               </p>
