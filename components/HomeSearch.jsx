@@ -100,7 +100,7 @@ export function HomeSearch() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5" />
           <Input
             type="text"
-            placeholder={isMobile ? "Search cars..." : "Enter make, model, or use our AI Image Search..."}
+            placeholder={isMobile ? "make, model or use image" : "Enter make, model, or use our AI Image Search..."}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-10 pr-32 md:pr-40 py-6 w-full rounded-full border-brand-navy/60 bg-brand-white text-brand-navy placeholder:text-xs md:placeholder:text-base shadow-sm"
@@ -146,7 +146,7 @@ export function HomeSearch() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
           <div className="flex items-center gap-3 bg-white/90 text-brand-navy px-5 py-3 rounded-full shadow-lg">
             <Loader2 className="w-5 h-5 animate-spin" />
-            <span>Enter make,model or use image</span>
+            <span>Searchinge</span>
           </div>
         </div>
       )}
