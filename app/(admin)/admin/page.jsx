@@ -6,6 +6,8 @@ export const metadata = {
   description: "Admin dashboard for Gode and Millionnd Million car marketplace",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminDashboardPage() {
   // Fetch dashboard data
   const dashboardData = await getDashboardData();

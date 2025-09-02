@@ -1,6 +1,7 @@
 import { getCarFilters } from "@/actions/car-listing";
 import { CarFilters } from "./_components/car-filters";
 import { CarListings } from "./_components/cars-listing";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "Cars | Gode and Million",
@@ -18,12 +19,16 @@ export default async function CarsPage() {
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Filters Section */}
         <div className="w-full lg:w-80 flex-shrink-0">
-          <CarFilters filters={filtersData.data} />
+          <Suspense fallback={<div>Loading filters...</div>}>
+            <CarFilters filters={filtersData.data} />
+          </Suspense>
         </div>
 
         {/* Car Listings */}
         <div className="flex-1">
-          <CarListings />
+          <Suspense fallback={<div>Loading cars...</div>}>
+            <CarListings />
+          </Suspense>
         </div>
       </div>
     </div>
