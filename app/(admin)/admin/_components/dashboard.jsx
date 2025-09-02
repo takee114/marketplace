@@ -42,9 +42,23 @@ export function Dashboard({ initialData }) {
         }}
         className="w-full"
       >
-        <TabsList className="grid grid-cols-2 w-full">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="test-drives">Test Drives</TabsTrigger>
+        {/* Mobile: Dropdown controller */}
+        <div className="md:hidden">
+          <select
+            aria-label="Select section"
+            className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+            value={activeTab}
+            onChange={(e) => setActiveTab(e.target.value)}
+          >
+            <option value="overview">Overview</option>
+            <option value="test-drives">Test Drives</option>
+          </select>
+        </div>
+
+        {/* Desktop: Tab triggers */}
+        <TabsList className="w-full hidden md:inline-flex">
+          <TabsTrigger className="flex-1" value="overview">Overview</TabsTrigger>
+          <TabsTrigger className="flex-1" value="test-drives">Test Drives</TabsTrigger>
         </TabsList>
 
         {/* Overview Tab */}

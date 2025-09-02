@@ -2,7 +2,7 @@ import { SettingsForm } from "./_components/settings-form";
 
 export const metadata = {
   title: "Settings | Gode and Million Admin",
-  description: "Manage dealership working hours and admin users",
+  description: "Manage working hours and admin users",
 };
 
 export default function SettingsPage() {
