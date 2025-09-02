@@ -8,7 +8,7 @@ import { Button } from "./ui/button";
 
 const Header = ({ isAdminPage = false }) => {
   const { user } = useUser();
-  const isAdmin = user?.publicMetadata?.role === "ADMIN";
+  const isAdmin = user?.role === "ADMIN";
 
   return (
     <header className="fixed top-0 w-full bg-brand-white/80 backdrop-blur-md z-50 border-b border-brand-navy/10">
