@@ -1,5 +1,5 @@
 "use client";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import { ArrowLeft, CarFront, Heart, Layout } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +7,9 @@ import BackButton from "./BackButton";
 import { Button } from "./ui/button";
 
 export default function HeaderClient({ isAdminPage = false, isAdmin = false }) {
+  const { user } = useUser();
+  const isAdminFromClient = user?.publicMetadata?.role === "ADMIN";
+  const isAdminEffective = isAdmin || isAdminFromClient;
   return (
     <header className="fixed top-0 w-full bg-brand-white/80 backdrop-blur-md z-50 border-b border-brand-navy/10">
       <nav className="mx-auto px-4 py-4 flex items-center justify-between">
@@ -36,7 +39,7 @@ export default function HeaderClient({ isAdminPage = false, isAdmin = false }) {
             </>
           ) : (
             <SignedIn>
-              {!isAdmin && (
+              {!isAdminEffective && (
                 <Link href="/reservations" className="text-brand-navy/70 hover:text-brand-navy flex items-center gap-2">
                   <Button variant="outline">
                     <CarFront size={18} />
@@ -50,7 +53,7 @@ export default function HeaderClient({ isAdminPage = false, isAdmin = false }) {
                   <span className="hidden md:inline">Saved Cars</span>
                 </Button>
               </a>
-              {isAdmin && (
+              {isAdminEffective && (
                 <Link href="/admin">
                   <Button variant="outline" className="flex items-center gap-2">
                     <Layout size={18} />
