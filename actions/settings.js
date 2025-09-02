@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { clerkClient } from "@clerk/nextjs/server";
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 
@@ -197,11 +198,20 @@ export async function updateUserRole(userId, role) {
       throw new Error("Unauthorized: Admin access required");
     }
 
-    // Update user role
-    await db.user.update({
+    // Update user role in DB
+    const updated = await db.user.update({
       where: { id: userId },
       data: { role },
     });
+
+    // Sync Clerk public metadata to reflect new role
+    if (updated?.clerkUserId) {
+      try {
+        await clerkClient.users.updateUser(updated.clerkUserId, {
+          publicMetadata: { role: role || "USER" },
+        });
+      } catch (e) {}
+    }
 
     // Revalidate paths
     revalidatePath("/admin/settings");
