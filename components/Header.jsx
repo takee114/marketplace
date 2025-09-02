@@ -1,14 +1,14 @@
-import { checkUser } from "@/lib/checkUser";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+"use client";
+import { SignedIn, SignedOut, SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import { ArrowLeft, CarFront, Heart, Layout } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import BackButton from "./BackButton";
 import { Button } from "./ui/button";
 
-const Header = async ({ isAdminPage = false }) => {
-  const user = await checkUser();
-  const isAdmin = user?.role === "ADMIN";
+const Header = ({ isAdminPage = false }) => {
+  const { user } = useUser();
+  const isAdmin = user?.publicMetadata?.role === "ADMIN";
 
   return (
     <header className="fixed top-0 w-full bg-brand-white/80 backdrop-blur-md z-50 border-b border-brand-navy/10">
