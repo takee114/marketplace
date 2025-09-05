@@ -223,28 +223,17 @@ export const SettingsForm = () => {
   return (
     <div className="space-y-6">
       <Tabs value={settingsTab} onValueChange={setSettingsTab}>
-        {/* Mobile: Dropdown controller */}
-        <div className="md:hidden mb-2">
-          <select
-            aria-label="Select settings section"
-            className="w-full rounded-md border bg-background px-3 py-2 text-sm"
-            value={settingsTab}
-            onChange={(e) => setSettingsTab(e.target.value)}
-          >
-            <option value="hours">Working Hours</option>
-            <option value="admins">Admin Users</option>
-          </select>
-        </div>
-
-        {/* Desktop: Tab triggers */}
-        <TabsList className="w-full hidden md:inline-flex">
+        {/* Tab triggers for both mobile and desktop */}
+        <TabsList className="w-full">
           <TabsTrigger className="flex-1" value="hours">
-            <Clock className="h-4 w-4 mr-2" />
-            Working Hours
+            <Clock className="h-4 w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">Working Hours</span>
+            <span className="sm:hidden">Hours</span>
           </TabsTrigger>
           <TabsTrigger className="flex-1" value="admins">
-            <Shield className="h-4 w-4 mr-2" />
-            Admin Users
+            <Shield className="h-4 w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">Admin Users</span>
+            <span className="sm:hidden">Admins</span>
           </TabsTrigger>
         </TabsList>
 
