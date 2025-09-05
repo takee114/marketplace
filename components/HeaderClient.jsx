@@ -7,15 +7,15 @@ import BackButton from "./BackButton";
 import { Button } from "./ui/button";
 
 export default function HeaderClient({ isAdminPage = false, isAdmin = false }) {
-  const { user, isLoaded, isSignedIn } = useUser();
+  const { isLoaded } = useUser();
 
-  // Avoid rendering until Clerk user is fully loaded to prevent role-based flicker
+  // Avoid rendering until Clerk user is fully loaded to prevent flicker
   if (!isLoaded) {
     return null;
   }
 
-  const isAdminFromClient = isSignedIn && user?.publicMetadata?.role === "ADMIN";
-  const isAdminEffective = isAdmin || isAdminFromClient;
+  // Trust server-provided role to avoid SSR/CSR mismatch
+  const isAdminEffective = !!isAdmin;
   return (
     <header className="fixed top-0 w-full bg-brand-white/80 backdrop-blur-md z-50 border-b border-brand-navy/10">
       <nav className="mx-auto px-4 py-4 flex items-center justify-between">
