@@ -7,8 +7,14 @@ import BackButton from "./BackButton";
 import { Button } from "./ui/button";
 
 export default function HeaderClient({ isAdminPage = false, isAdmin = false }) {
-  const { user } = useUser();
-  const isAdminFromClient = user?.publicMetadata?.role === "ADMIN";
+  const { user, isLoaded, isSignedIn } = useUser();
+
+  // Avoid rendering until Clerk user is fully loaded to prevent role-based flicker
+  if (!isLoaded) {
+    return null;
+  }
+
+  const isAdminFromClient = isSignedIn && user?.publicMetadata?.role === "ADMIN";
   const isAdminEffective = isAdmin || isAdminFromClient;
   return (
     <header className="fixed top-0 w-full bg-brand-white/80 backdrop-blur-md z-50 border-b border-brand-navy/10">
