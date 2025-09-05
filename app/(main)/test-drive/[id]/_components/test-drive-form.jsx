@@ -35,7 +35,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as z from "zod";
@@ -56,6 +56,12 @@ export function TestDriveForm({ car, testDriveInfo }) {
   const [availableTimeSlots, setAvailableTimeSlots] = useState([]);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [bookingDetails, setBookingDetails] = useState(null);
+  const [timeSelectOpen, setTimeSelectOpen] = useState(false);
+
+  // Refs to drive step-to-step UX
+  const timeSectionRef = useRef(null);
+  const timeTriggerRef = useRef(null);
+  const notesRef = useRef(null);
 
   // Initialize react-hook-form with zod resolver
   const {
@@ -80,6 +86,7 @@ export function TestDriveForm({ car, testDriveInfo }) {
 
   // Watch date field to update available time slots
   const selectedDate = watch("date");
+  const selectedTimeSlot = watch("timeSlot");
 
   // Custom hooks for API calls
   const {
@@ -168,7 +175,30 @@ export function TestDriveForm({ car, testDriveInfo }) {
 
     // Clear time slot selection when date changes
     setValue("timeSlot", "");
+
+    // After choosing a date, guide user to time selection
+    if (slots.length > 0) {
+      setTimeSelectOpen(true);
+      // Scroll and focus the time selector
+      setTimeout(() => {
+        timeSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        timeTriggerRef.current?.focus();
+      }, 0);
+    } else {
+      setTimeSelectOpen(false);
+    }
   }, [selectedDate]);
+
+  // After a time slot is selected, guide user to notes
+  useEffect(() => {
+    if (selectedTimeSlot) {
+      setTimeSelectOpen(false);
+      setTimeout(() => {
+        notesRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        notesRef.current?.focus();
+      }, 0);
+    }
+  }, [selectedTimeSlot]);
 
   // Create a function to determine which days should be disabled
   const isDayDisabled = (day) => {
@@ -328,7 +358,7 @@ export function TestDriveForm({ car, testDriveInfo }) {
               </div>
 
               {/* Time Slot Selection */}
-              <div className="space-y-2">
+              <div className="space-y-2" ref={timeSectionRef}>
                 <label className="block text-sm font-medium">
                   Select a Time Slot
                 </label>
@@ -340,11 +370,13 @@ export function TestDriveForm({ car, testDriveInfo }) {
                       <Select
                         value={field.value}
                         onValueChange={field.onChange}
+                        open={timeSelectOpen}
+                        onOpenChange={setTimeSelectOpen}
                         disabled={
                           !selectedDate || availableTimeSlots.length === 0
                         }
                       >
-                        <SelectTrigger>
+                        <SelectTrigger ref={timeTriggerRef}>
                           <SelectValue
                             placeholder={
                               !selectedDate
@@ -386,6 +418,7 @@ export function TestDriveForm({ car, testDriveInfo }) {
                       {...field}
                       placeholder="Any specific questions or requests for your test drive?"
                       className="min-h-24"
+                      ref={notesRef}
                     />
                   )}
                 />
