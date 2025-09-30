@@ -75,7 +75,7 @@ export async function processImageSearch(file) {
 
     // Initialize Gemini API
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     // Convert image file to base64
     const base64Image = await fileToBase64(file);
@@ -113,7 +113,6 @@ export async function processImageSearch(file) {
     if (!response) {
       throw new Error("No response from Gemini model");
     }
-    // response.text() returns a Promise — await it before string operations
     const text = await response.text();
     const cleanedText = String(text)
       .replace(/```(?:json)?\n?/g, "")
