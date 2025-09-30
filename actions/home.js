@@ -1,9 +1,8 @@
 "use server";
 
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import { db } from "@/lib/prisma";
 import aj from "@/lib/arcjet";
-import { request } from "@arcjet/next";
+import { db } from "@/lib/prisma";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Function to serialize car data
 function serializeCarData(car) {
@@ -47,13 +46,10 @@ async function fileToBase64(file) {
  */
 export async function processImageSearch(file) {
   try {
-    // Get request data for ArcJet
-    const req = await request();
-
-    // Check rate limit
-    const decision = await aj.protect(req, {
-      requested: 1, // Specify how many tokens to consume
-    });
+    // Check rate limit (Arcjet is currently disabled; this will call the
+    // local stub which always allows requests). We pass a minimal object to
+    // keep the same call signature.
+    const decision = await aj.protect({}, { requested: 1 });
 
     if (decision.isDenied()) {
       if (decision.reason.isRateLimit()) {
@@ -114,8 +110,14 @@ export async function processImageSearch(file) {
     // Get response from Gemini
     const result = await model.generateContent([imagePart, prompt]);
     const response = await result.response;
-    const text = response.text();
-    const cleanedText = text.replace(/```(?:json)?\n?/g, "").trim();
+    if (!response) {
+      throw new Error("No response from Gemini model");
+    }
+    // response.text() returns a Promise — await it before string operations
+    const text = await response.text();
+    const cleanedText = String(text)
+      .replace(/```(?:json)?\n?/g, "")
+      .trim();
 
     // Parse the JSON response
     try {

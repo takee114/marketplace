@@ -75,8 +75,13 @@ export async function processCarImageWithAI(file) {
     // Get response from Gemini
     const result = await model.generateContent([imagePart, prompt]);
     const response = await result.response;
-    const text = response.text();
-    const cleanedText = text.replace(/```(?:json)?\n?/g, "").trim();
+    if (!response) {
+      throw new Error("No response from Gemini model");
+    }
+    const text = await response.text();
+    const cleanedText = String(text)
+      .replace(/```(?:json)?\n?/g, "")
+      .trim();
 
     // Parse the JSON response
     try {
@@ -193,7 +198,7 @@ export async function addCar({ carData, images }) {
     }
 
     // Add the car to the database
-    const car =  await prisma.car.create({
+    const car = await prisma.car.create({
       data: {
         make: carData.make,
         model: carData.model,

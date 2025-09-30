@@ -7,8 +7,6 @@ import "./globals.css";
 
 // const spectral = Spectral({ subsets: ["latin"], variable: "--font-spectral" });
 
-
-
 export const metadata = {
   title: "DMS",
   description: "Find your Dream Car",
@@ -16,11 +14,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}>
-      <html lang="en" >
-        <head>
-          <link rel="icon" href="/logo.webp" sizes="any" />
-          <link
+    <html lang="en">
+      <head>
+        <link rel="icon" href="/logo.webp" sizes="any" />
+        <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
           integrity="sha512-..."
@@ -32,14 +29,17 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
         <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
-        </head>
-        <body>
+      </head>
+      <body>
+        <ClerkProvider
+          publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
+        >
           <Header />
           <main className="min-h-screen">{children}</main>
 
           <Toaster richColors />
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider>
+      </body>
+    </html>
   );
 }
