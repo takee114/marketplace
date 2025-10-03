@@ -1,20 +1,24 @@
 "use client";
-
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
-import {
-  Plus,
-  Search,
-  MoreHorizontal,
-  Star,
-  StarOff,
-  Trash2,
-  Eye,
-  Loader2,
-  Car as CarIcon,
-} from "lucide-react";
+import { deleteCar, getCars, updateCarStatus } from "@/actions/cars";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -24,28 +28,24 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import useFetch from "@/hooks/use-fetch";
-import { getCars, deleteCar, updateCarStatus } from "@/actions/cars";
 import { formatCurrency } from "@/lib/helpers";
+import {
+  Car as CarIcon,
+  Eye,
+  Loader2,
+  MoreHorizontal,
+  Plus,
+  Search,
+  Star,
+  StarOff,
+  Trash2,
+} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export const CarsList = () => {
   const router = useRouter();
@@ -165,28 +165,43 @@ export const CarsList = () => {
     <div className="space-y-4">
       {/* Actions and Search */}
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-        <Button
-          onClick={() => router.push("/admin/cars/create")}
-          className="flex items-center"
-        >
-          <Plus className="h-4 w-4" />
-          Add Car
-        </Button>
+     {/* Desktop Add Car Button */}
+<div className="hidden sm:flex">
+  <Button
+    className="flex items-center gap-2"
+    type="button"
+    onClick={() => router.push("/admin/cars/create")}
+  >
+    <Plus className="h-4 w-4" />
+    <span>Add Car</span>
+  </Button>
+</div>
 
-        {/* Simple Search Form */}
-        <form onSubmit={handleSearchSubmit} className="flex w-full sm:w-auto">
-          <div className="relative flex-1">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500" />
-            <Input
-              type="search"
-              placeholder="Search cars..."
-              className="pl-9 w-full sm:w-60"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-        </form>
+{/* Mobile Add Car Button */}
+<div className="flex sm:hidden mb-2">
+  <Button
+    className="relative z-50 inline-flex items-center gap-2"
+    type="button"
+    onClick={() => router.push("/admin/cars/create")}
+  >
+    <Plus className="h-4 w-4" />
+    <span>Add Car</span>
+  </Button>
+</div>
       </div>
+
+      <form onSubmit={handleSearchSubmit} className="flex w-full sm:w-auto">
+        <div className="relative flex-1">
+          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500" />
+          <Input
+            type="search"
+            placeholder="Search cars..."
+            className="pl-9 w-full sm:w-60"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+      </form>
 
       {/* Cars Table */}
       <Card>
@@ -328,9 +343,9 @@ export const CarsList = () => {
                   ? "No cars match your search criteria"
                   : "Your inventory is empty. Add cars to get started."}
               </p>
-              <Button onClick={() => router.push("/admin/cars/create")}>
-                Add Your First Car
-              </Button>
+              <Link href="/admin/cars/create">
+                <Button>Add Car</Button>
+              </Link>
             </div>
           )}
         </CardContent>

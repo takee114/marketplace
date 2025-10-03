@@ -146,7 +146,7 @@ export function HomeSearch() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
           <div className="flex items-center gap-3 bg-white/90 text-brand-navy px-5 py-3 rounded-full shadow-lg">
             <Loader2 className="w-5 h-5 animate-spin" />
-            <span>Searchinge</span>
+            <span>Searching</span>
           </div>
         </div>
       )}

@@ -76,7 +76,12 @@ export const AddCarForm = () => {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [activeTab, setActiveTab] = useState("ai");
   const [imageError, setImageError] = useState("");
+  const [currentTab, setCurrentTab] = useState("ai");
 
+  const tabs = [
+    { id: "manual", name: "Manual Entry", icon: "fas fa-keyboard", color: "#0A3161" },
+    { id: "ai", name: "AI Upload", icon: "fas fa-robot", color: "#8A181A" },
+  ];
   // Initialize form with react-hook-form and zod
   const {
     register,
@@ -297,7 +302,22 @@ export const AddCarForm = () => {
         onValueChange={setActiveTab}
         className="mt-6"
       >
-        <TabsList className="grid w-full grid-cols-2">
+        {/* Mobile: dropdown selector */}
+        <div className="md:hidden mb-4">
+          <Label className="mb-2 block">Mode</Label>
+          <Select value={activeTab} onValueChange={setActiveTab}>
+            <SelectTrigger>
+              <SelectValue placeholder="Select mode" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="manual">Manual Entry</SelectItem>
+              <SelectItem value="ai">AI Upload</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Desktop: tabs */}
+        <TabsList className="hidden md:grid w-full grid-cols-2">
           <TabsTrigger value="manual">Manual Entry</TabsTrigger>
           <TabsTrigger value="ai">AI Upload</TabsTrigger>
         </TabsList>

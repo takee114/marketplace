@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Table,
@@ -223,8 +224,31 @@ export const SettingsForm = () => {
   return (
     <div className="space-y-6">
       <Tabs value={settingsTab} onValueChange={setSettingsTab}>
-        {/* Tab triggers for both mobile and desktop */}
-        <TabsList className="w-full">
+        {/* Mobile: dropdown selector */}
+        <div className="sm:hidden">
+          <Select value={settingsTab} onValueChange={setSettingsTab}>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select section" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="hours">
+                <div className="flex items-center">
+                  <Clock className="h-4 w-4 mr-2" />
+                  <span>Working Hours</span>
+                </div>
+              </SelectItem>
+              <SelectItem value="admins">
+                <div className="flex items-center">
+                  <Shield className="h-4 w-4 mr-2" />
+                  <span>Admin Users</span>
+                </div>
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Desktop: tab triggers */}
+        <TabsList className="hidden sm:flex w-full">
           <TabsTrigger className="flex-1" value="hours">
             <Clock className="h-4 w-4 mr-1 sm:mr-2" />
             <span className="hidden sm:inline">Working Hours</span>
