@@ -8,7 +8,7 @@ import "./globals.css";
 // const spectral = Spectral({ subsets: ["latin"], variable: "--font-spectral" });
 
 export const metadata = {
-  title: "DMS",
+  title: "Gode and Million",
   description: "Find your Dream Car",
 };
 
