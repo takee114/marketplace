@@ -1,8 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
+  output: "standalone",
   experimental: {
     serverComponentsHmrCache: false, // defaults to true
+    serverActions: {
+      bodySizeLimit: "8mb",
+    },
   },
   eslint: {
     // Temporarily disable linting during builds to avoid rushstack patch error
