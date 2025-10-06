@@ -66,10 +66,10 @@ enum CarStatus {
 // Single dealership configuration, if you have multiple dealerships, you can remove default values.
 model DealershipInfo {
   id           String        @id @default(uuid())
-  name         String        @default("Gode and Million Motors")
-  address      String        @default("69 Car Street, Autoville, CA 69420") 
-  phone        String        @default("+1 (555) 123-4567")
-  email        String        @default("contact@Gode and Million.com")
+  name         String        @default("Gode and Million")
+  address      String        @default("Bole Rwanda") 
+  phone        String        @default("0911202065")
+  email        String        @default("info@godeandmillion.com")
   workingHours WorkingHour[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
@@ -119,7 +119,7 @@ model UserSavedCar {
 model TestDriveBooking {
   id            String        @id @default(uuid())
   carId         String
-  car           Car           @relation(fields: [carId], references: [id])
+  car           Car           @relation(fields: [carId], references: [id], onDelete: Cascade)
   userId        String
   user          User          @relation(fields: [userId], references: [id])
   bookingDate   DateTime      @db.Date
