@@ -75,7 +75,7 @@ export function CarDetails({ car, testDriveInfo }) {
       navigator
         .share({
           title: `${car.year} ${car.make} ${car.model}`,
-          text: `Check out this ${car.year} ${car.make} ${car.model} on Gode and Million!`,
+          text: `Check out this ${car.year} ${car.make} ${car.model} on GD!`,
           url: window.location.href,
         })
         .catch((error) => {
@@ -228,7 +228,7 @@ export function CarDetails({ car, testDriveInfo }) {
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Gode and Million Car Loan Calculator</DialogTitle>
+                <DialogTitle>GD Car Loan Calculator</DialogTitle>
                 <EmiCalculator price={car.price} />
               </DialogHeader>
             </DialogContent>
@@ -245,7 +245,7 @@ export function CarDetails({ car, testDriveInfo }) {
                 Our representatives are available to answer all your queries
                 about this vehicle.
               </p>
-              <a href="mailto:help@Gode and Million.in">
+              <a href="mailto:help@GD.in">
                 <Button variant="outline" className="w-full">
                   Request Info
                 </Button>

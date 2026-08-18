@@ -18,7 +18,7 @@ export default function Hero() {
     <div className="relative z-10 h-full">
       <div className="container mx-auto px-4 h-full flex flex-col justify-center items-center text-center text-white">
         <h1 className="text-4xl md:text-6xl font-bold mb-6 italic ">
-          Welcome to Gode and Million Car Market
+          Welcome to GD Car Market
         </h1>
         <p className="text-lg md:text-xl mb-8 max-w-2xl">
           Explore premium vehicles, place your order, or request import

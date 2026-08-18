@@ -2,7 +2,7 @@
 ALTER TABLE "TestDriveBooking" DROP CONSTRAINT "TestDriveBooking_carId_fkey";
 
 -- AlterTable
-ALTER TABLE "DealershipInfo" ALTER COLUMN "name" SET DEFAULT 'Gode and Million',
+ALTER TABLE "DealershipInfo" ALTER COLUMN "name" SET DEFAULT 'GD',
 ALTER COLUMN "address" SET DEFAULT 'Bole Rwanda',
 ALTER COLUMN "phone" SET DEFAULT '0911202065',
 ALTER COLUMN "email" SET DEFAULT 'info@godeandmillion.com';

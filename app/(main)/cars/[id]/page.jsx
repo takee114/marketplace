@@ -8,7 +8,7 @@ export async function generateMetadata({ params }) {
 
   if (!result.success) {
     return {
-      title: "Car Not Found | Gode and Million",
+      title: "Car Not Found | GD",
       description: "The requested car could not be found",
     };
   }
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   const car = result.data;
 
   return {
-    title: `${car.year} ${car.make} ${car.model} | Gode and Million`,
+    title: `${car.year} ${car.make} ${car.model} | GD`,
     description: car.description.substring(0, 160),
     openGraph: {
       images: car.images?.[0] ? [car.images[0]] : [],

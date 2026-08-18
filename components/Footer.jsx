@@ -19,7 +19,7 @@ export default function Footer() {
           <div>
             <h3 className="text-xl font-semibold mb-4">About Us</h3>
             <p className="text-brand-white/70 text-sm">
-              Gode and Million Car Marketplace is your trusted destination for finding the
+              GD Car Marketplace is your trusted destination for finding the
               perfect vehicle.
             </p>
           </div>
@@ -87,7 +87,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-brand-white/20 mt-12 pt-6 text-center text-brand-white/60 text-sm">
-          <p>&copy; {new Date().getFullYear()} Gode and Million Car Marketplace. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} GD Car Marketplace. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -2,8 +2,8 @@ import { getDashboardData } from "@/actions/admin";
 import { Dashboard } from "./_components/dashboard";
 
 export const metadata = {
-  title: "Dashboard | Gode and Million Admin",
-  description: "Admin dashboard for Gode and Millionnd Million car marketplace",
+  title: "Dashboard | GD Admin",
+  description: "Admin dashboard for GDnd Million car marketplace",
 };
 
 export const dynamic = "force-dynamic";

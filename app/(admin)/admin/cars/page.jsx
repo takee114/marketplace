@@ -1,7 +1,7 @@
 import { CarsList } from "./_components/car-list";
 
 export const metadata = {
-  title: "Cars | Gode and Million Admin",
+  title: "Cars | GD Admin",
   description: "Manage cars in your marketplace",
 };
 

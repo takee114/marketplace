@@ -495,7 +495,7 @@ export function TestDriveForm({ car, testDriveInfo }) {
                 </div>
                 <div className="flex justify-between">
                   <span className="font-medium">Dealership:</span>
-                  <span>{dealership?.name || "Gode and Million Motors"}</span>
+                  <span>{dealership?.name || "GD Motors"}</span>
                 </div>
               </div>
 

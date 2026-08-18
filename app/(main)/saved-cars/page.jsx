@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { SavedCarsList } from "./_components/saved-cars-list";
 
 export const metadata = {
-  title: "Saved Cars | Gode and Million",
+  title: "Saved Cars | GD",
   description: "View your saved cars and favorites",
 };
 

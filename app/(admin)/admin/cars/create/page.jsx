@@ -1,7 +1,7 @@
 import { AddCarForm } from "./_components/add-car-form";
 
 export const metadata = {
-  title: "Add New Car | Gode and Million Admin",
+  title: "Add New Car | GD Admin",
   description: "Add a new car to the marketplace",
 };
 

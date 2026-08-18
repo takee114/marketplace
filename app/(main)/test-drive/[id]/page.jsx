@@ -4,7 +4,7 @@ import { TestDriveForm } from "./_components/test-drive-form";
 
 export async function generateMetadata() {
   return {
-    title: `Book Test Drive | Gode and Million`,
+    title: `Book Test Drive | GD`,
     description: `Schedule a test drive in few seconds`,
   };
 }

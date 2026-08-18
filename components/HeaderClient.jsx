@@ -27,7 +27,7 @@ export default function HeaderClient({ isAdminPage = false, isAdmin = false }) {
             height={72}
             className="h-16 w-auto object-contain  hover:scale-115 transition-transform duration-300 rounded-lg"
           />
-          <span className="ml-3 hidden md:inline text-brand-navy text-xl font-bold">Gode and Million Car Market</span>
+          <span className="ml-3 hidden md:inline text-brand-navy text-xl font-bold">GD Car Market</span>
         </Link>
 
         {/* Action Buttons */}

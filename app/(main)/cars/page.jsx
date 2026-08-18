@@ -4,7 +4,7 @@ import { CarListings } from "./_components/cars-listing";
 import { Suspense } from "react";
 
 export const metadata = {
-  title: "Cars | Gode and Million",
+  title: "Cars | GD",
   description: "Browse and search for your dream car",
 };
 

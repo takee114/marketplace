@@ -1,7 +1,7 @@
 import { SettingsForm } from "./_components/settings-form";
 
 export const metadata = {
-  title: "Settings | Gode and Million Admin",
+  title: "Settings | GD Admin",
   description: "Manage working hours and admin users",
 };
 
