@@ -198,7 +198,7 @@ export async function addCar({ carData, images }) {
     }
 
     // Add the car to the database
-    const car = await prisma.car.create({
+    const car = await db.car.create({
       data: {
         make: carData.make,
         model: carData.model,
